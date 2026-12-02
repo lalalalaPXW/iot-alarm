@@ -1,0 +1,220 @@
+/* ============================================================
+   基础样式：重置 + 流光底 + 1920 舞台
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-cn);
+  color: var(--c-ink);
+  background: var(--c-bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* ---------- 流光底：五团光斑 ---------- */
+.mesh {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(52% 46% at 13% 13%, rgba(150, 110, 255, 0.2), transparent 70%),
+    radial-gradient(38% 40% at 84% 8%, rgba(90, 200, 235, 0.18), transparent 70%),
+    radial-gradient(42% 46% at 95% 85%, rgba(255, 150, 200, 0.16), transparent 70%),
+    radial-gradient(36% 40% at 15% 93%, rgba(130, 225, 215, 0.14), transparent 70%),
+    radial-gradient(46% 46% at 51% 48%, rgba(255, 255, 255, 0.6), transparent 72%),
+    var(--c-bg);
+}
+
+/* 光斑缓慢漂移 */
+.mesh::after {
+  content: '';
+  position: absolute;
+  inset: -10%;
+  background: inherit;
+  opacity: 0.55;
+  animation: mesh-drift 40s var(--ease-in-out) infinite alternate;
+}
+
+@keyframes mesh-drift {
+  from {
+    transform: translate3d(-1.2%, -0.8%, 0) scale(1.02);
+  }
+  to {
+    transform: translate3d(1.2%, 1%, 0) scale(1.06);
+  }
+}
+
+/* ---------- 1920 × 1080 舞台 ---------- */
+.stage-wrap {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+/*
+ * 居中 + 等比缩放
+ * 用 left/top 50% + translate(-50%,-50%) 居中，再绕自身中心缩放，
+ * 这样任何窗口尺寸下舞台都居中，不会被裁掉一边
+ */
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--page-w);
+  height: var(--page-h);
+  transform: translate(-50%, -50%) scale(var(--stage-scale, 1));
+  transform-origin: center center;
+  overflow: hidden;
+}
+
+/* ---------- 文字工具类 ---------- */
+.t-display {
+  font-family: var(--font-cn-bold);
+  font-size: var(--t-display);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+}
+
+.t-h1 {
+  font-family: var(--font-cn-bold);
+  font-size: var(--t-h1);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+}
+
+.t-h2 {
+  font-family: var(--font-cn-bold);
+  font-size: var(--t-h2);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.t-lead {
+  font-size: var(--t-lead);
+  font-weight: 700;
+  line-height: var(--lh-normal);
+}
+
+.t-body {
+  font-size: var(--t-body);
+  line-height: var(--lh-loose);
+  color: var(--c-sub);
+}
+
+.t-small {
+  font-size: var(--t-small);
+  line-height: var(--lh-normal);
+  color: var(--c-sub);
+}
+
+.t-micro {
+  font-size: var(--t-micro);
+  color: var(--c-dim);
+}
+
+/* 全大写英文标签 */
+.t-tag {
+  font-family: var(--font-latin);
+  font-size: var(--t-tag);
+  font-weight: 600;
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--c-dim);
+}
+
+/* 衬线数字 */
+.t-num {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  line-height: 1;
+  font-feature-settings: 'lnum' 1;
+}
+
+/* ---------- 常用零件 ---------- */
+.hair {
+  height: 1px;
+  background: var(--c-line);
+  border: 0;
+}
+
+.panel {
+  background: var(--c-panel);
+  border: 1px solid var(--c-line-soft);
+  border-radius: var(--r-none);
+  box-shadow: var(--sh-panel);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 54px;
+  padding: 0 34px;
+  border-radius: var(--r-pill);
+  background: var(--c-ink);
+  color: #fff;
+  font-size: var(--t-body);
+  letter-spacing: 0.5px;
+  transition: transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--sh-lift);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--c-violet);
+  height: auto;
+  padding: 0;
+}
+
+/* 减少动效 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

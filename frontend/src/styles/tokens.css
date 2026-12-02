@@ -1,0 +1,124 @@
+/* ============================================================
+   OBSERVATORY · 设计令牌
+   所有颜色 / 字号 / 间距 / 动效只从这里取，组件里不写裸值
+   ============================================================ */
+
+:root {
+  /* ---------- 墨色与文字 ---------- */
+  --c-ink: #141222;
+  --c-ink-90: rgba(20, 18, 34, 0.9);
+  --c-sub: #605c74;
+  --c-dim: #9692a8;
+  --c-faint: #b8b4c6;
+
+  /* ---------- 线 ---------- */
+  --c-line: rgba(20, 18, 34, 0.14);
+  --c-line-soft: rgba(20, 18, 34, 0.08);
+  --c-line-hair: rgba(20, 18, 34, 0.05);
+
+  /* ---------- 底色 ---------- */
+  --c-bg: #f8f7fc;
+  --c-panel: rgba(255, 255, 255, 0.93);
+  --c-panel-solid: #ffffff;
+  --c-field: #f3f0fa;
+
+  /* ---------- 强调色 ---------- */
+  --c-violet: #8b5cf6;
+  --c-violet-deep: #4c1d95;
+  --c-orange: #fb923c;
+  --c-orange-deep: #b91c1c;
+  --c-cyan: #22d3ee;
+  --c-cyan-deep: #1d4ed8;
+  --c-indigo: #6366f1;
+  --c-indigo-deep: #312e81;
+
+  --c-ok: #0c7664;
+  --c-warn: #ac7016;
+  --c-danger: #ba2e2c;
+
+  /* ---------- 角色渐变（四个角色各一条） ---------- */
+  --g-bot-a: linear-gradient(180deg, #a78bfa 0%, #8b5cf6 42%, #4c1d95 100%);
+  --g-bot-b: linear-gradient(180deg, #fdba74 0%, #fb923c 44%, #b91c1c 100%);
+  --g-bot-c: linear-gradient(180deg, #67e8f9 0%, #22d3ee 46%, #1d4ed8 100%);
+  --g-bot-d: linear-gradient(180deg, #818cf8 0%, #6366f1 46%, #312e81 100%);
+
+  /* ---------- 发光 ---------- */
+  --glow-a: #67e8f9;
+  --glow-b: #fde68a;
+  --glow-c: #a5f3fc;
+  --glow-d: #6ee7b7;
+
+  /* ---------- 字体 ---------- */
+  --font-cn: 'DengXian', '等线', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-cn-bold: 'DengXian', '等线', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-serif: 'Constantia', 'Georgia', 'Times New Roman', serif;
+  --font-mono: 'Consolas', 'SFMono-Regular', monospace;
+  --font-latin: 'Segoe UI', system-ui, sans-serif;
+
+  /* ---------- 字号（1 档 = 1px，页面按 1920 设计稿写死） ---------- */
+  --t-display: 84px; /* 首屏主标题 */
+  --t-h1: 58px; /* 登录页标题 */
+  --t-h2: 40px; /* 区块大标题 */
+  --t-h3: 28px; /* 问答提问 */
+  --t-lead: 17px; /* 回答首句 */
+  --t-body: 12px; /* 正文 */
+  --t-small: 10px; /* 说明、表格 */
+  --t-micro: 9px; /* 标签 */
+  --t-tag: 8px; /* 全大写英文标签 */
+
+  /* 行高 */
+  --lh-tight: 1.16;
+  --lh-normal: 1.55;
+  --lh-loose: 1.75;
+
+  /* ---------- 字距 ---------- */
+  --ls-tight: 1px;
+  --ls-normal: 0;
+  --ls-wide: 2.4px;
+  --ls-wider: 3.4px;
+
+  /* ---------- 间距（4pt 基准） ---------- */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-7: 32px;
+  --s-8: 40px;
+  --s-9: 56px;
+  --s-10: 80px;
+
+  /* ---------- 圆角 ---------- */
+  --r-none: 0;
+  --r-sm: 4px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --r-pill: 999px;
+
+  /* ---------- 阴影 ---------- */
+  --sh-panel: 0 1px 2px rgba(20, 18, 34, 0.04);
+  --sh-lift: 0 18px 40px -18px rgba(60, 40, 110, 0.28);
+  --sh-bot: 0 30px 60px -30px rgba(90, 60, 160, 0.45);
+  --sh-glow-a: 0 0 80px 20px rgba(139, 92, 246, 0.22);
+  --sh-glow-b: 0 0 80px 20px rgba(251, 146, 60, 0.2);
+  --sh-glow-c: 0 0 70px 16px rgba(34, 211, 238, 0.2);
+  --sh-glow-d: 0 0 80px 20px rgba(99, 102, 241, 0.22);
+
+  /* ---------- 动效 ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 180ms;
+  --dur-base: 320ms;
+  --dur-slow: 600ms;
+
+  /* 角色动作时长 */
+  --bot-float: 3.2s;
+  --bot-breathe: 5s;
+  --bot-wave: 4s;
+
+  /* ---------- 布局 ---------- */
+  --page-w: 1920px;
+  --page-h: 1080px;
+  --gutter: 80px;
+}

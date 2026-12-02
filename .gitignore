@@ -1,0 +1,43 @@
+# ---------- 依赖与构建产物 ----------
+node_modules/
+dist/
+target/
+*.class
+*.jar
+!mvnw
+!mvnw.cmd
+
+# ---------- 本地配置（含密钥，绝不提交） ----------
+application-local.properties
+**/application-local.properties
+*.local
+.env
+.env.*
+
+# ---------- 前端构建产物（复制进去的） ----------
+server/src/main/resources/static/
+
+# ---------- 运行时产物 ----------
+checkpoint/
+logs/
+*.log
+*.err
+hs_err_pid*.log
+data/redis/
+
+# ---------- 编辑器与系统 ----------
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# ---------- 浏览器临时 profile（调试截图时产生） ----------
+.edge/
+.edge-*/
+edge-profile/
+
+# ---------- 打包与临时文件 ----------
+*.zip
+*.docx
+~$*
